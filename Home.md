@@ -240,6 +240,248 @@
 | getex                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | quit                     | API not required | API not required | API not required | API not required | API not required | API not required |
 
+
+|         cmd type         | Python sync      |
+|:------------------------:|------------------|
+| ping                     | Done             |
+| info                     | Done             |
+| Config get               | Done             |
+| Config set               | Done             |
+| Config rewrite           | Done             |
+|                          | Done             |
+| incrby                   | Done             |
+| incr                     | Done             |
+| incrbyfloat              | Done             |
+| decr                     | Done             |
+| decrby                   | Done             |
+| del                      | Done             |
+| select                   | Done             |
+| client ID                | Done             |
+| multi                    |                  |
+| exec                     | Not started      |
+| CLIENT GETNAME           | Done             |
+| auth                     | API not required |
+| set                      | Done             |
+| mset                     | Done             |
+| mget                     | Done             |
+| get                      | Done             |
+| hset                     | Done             |
+| sadd                     | Done             |
+| srem                     | Done             |
+| smembers                 | Done             |
+| scard                    | Done             |
+| hmset                    | deprecated       |
+| exists                   | Done             |
+| command                  | N/A              |
+| readonly                 | N/A              |
+| hget                     | Done             |
+| hgetall                  | Done             |
+| hdel                     | Done             |
+| hmget                    | Done             |
+| hexists                  | Done             |
+| hincrby                  | Done             |
+| hincrbyfloat             | Done             |
+| expire                   | Done             |
+| pexpireat                | Done             |
+| pexpire                  | Done             |
+| expireat                 | Done             |
+| lpush                    | Done             |
+| lpop                     | Done             |
+| rpush                    | Done             |
+| rpop                     | Done             |
+| rpoplpush                | deprecated       |
+| llen                     | Done             |
+| lrem                     | Done             |
+| ltrim                    | Done             |
+| lrange                   | Done             |
+| unlink                   | Done             |
+| ttl                      | Done             |
+| publish                  | Not started      |
+| subscribe                | Not started      |
+| eval                     | Not started      |
+| evalsha                  | Not started      |
+| script API (load + eval) | Not started      |
+| script exists            | Not started      |
+| script flush             | Not started      |
+| script kill              | Not started      |
+| scan                     | Not started      |
+| zrangebyscore            | deprecated       |
+| zremrangebyscore         | Done             |
+| setnx                    | deprecated       |
+| bgsave                   | Not neede        |
+| setex                    | deprecated       |
+| zadd                     | Done             |
+| zrem                     | Done             |
+| zrange                   | Done             |
+| unsubscribe              | not started yet  |
+| psubscribe               | not started yet  |
+| zcard                    | Done             |
+| type                     | Done             |
+| echo                     | Done             |
+| brpop                    | Done             |
+| zremrangebyrank          | Done             |
+| psetex                   | deprecated       |
+| flushall                 | Done             |
+| sscan                    | Done             |
+| flushdb                  | Done             |
+| xadd                     | Done             |
+| hlen                     | Done             |
+| hsetnx                   | Done             |
+| zrevrangebyscore         | deprecated       |
+| watch                    | Not started      |
+| sismember                | deprecated       |
+| pttl                     | Done             |
+| zscore                   | Done             |
+| dbsize                   | Done             |
+| zrevrange                | deprecated       |
+| hscan                    | Done             |
+| unwatch                  | Not started      |
+| hkeys                    | Done             |
+| xread                    | Done             |
+| readwrite                | API not required |
+| zcount                   | Done             |
+| time                     | Done             |
+| append                   | Done             |
+| rename                   | Done             |
+| lindex                   | Done             |
+| punsubscribe             | Not startet      |
+| persist                  | Done             |
+| strlen                   | Done             |
+| zincrby                  | Done             |
+| xgroup create            | Done             |
+| xgroup createconsumer    | Done             |
+| xgroup delconsumer       | Done             |
+| xgroup destroy           | Done             |
+| xgroup setid             | Done             |
+| getset                   | Deprecated       |
+| blpop                    | Done             |
+| zscan                    | Done             |
+| xreadgroup               | Done             |
+| pfadd                    | Done             |
+| renamenx                 | Done             |
+| zpopmin                  | Done             |
+| pfcount                  | Done             |
+| wait                     | Done             |
+| spop                     | Done             |
+| restore                  | Done             |
+| hvals                    | Done             |
+| sinter                   | Done             |
+| xtrim                    | Done             |
+| zrank                    | Done             |
+| zinterstore              | Done             |
+| xack                     | Done             |
+| object encoding          | Done             |
+| object freq              | Done             |
+| object idletime          | Done             |
+| object refcount          | Done             |
+| spublish                 | Not started      |
+| ssubscribe               | Not started      |
+| zrevrank                 | Done             |
+| pubsub channels          | Not started      |
+| pubsub numpat            | Not started      |
+| pubsub numsub            | Not started      |
+| pubsub shardchannels     | Not started      |
+| pubsub shardnumsub       | Not started      |
+| sunion                   | Done             |
+| zunionstore              | Done             |
+| lset                     | Done             |
+| xclaim                   | Done             |
+| bitfield                 | Done             |
+| getrange                 | Done             |
+| randomkey                | Done             |
+| srandmember              | Done             |
+| dump                     | Done             |
+| xinfo consumers          | Done             |
+| xinfo groups             | Done             |
+| xinfo stream             | Done             |
+| setbit                   | Done             |
+| smove                    | Done             |
+| xrange                   | Done             |
+| xdel                     | Done             |
+| linsert                  | Done             |
+| xlen                     | Done             |
+| xpending                 | Done             |
+| discard                  | API not required |
+| sunionstore              | Done             |
+| xrevrange                | Done             |
+| bzpopmin                 | Done             |
+| rpushx                   | Done             |
+| sort                     | Done             |
+| geoadd                   | Done             |
+| zrangebylex              | deprecated       |
+| getbit                   | Done             |
+| msetnx                   | Done             |
+| sdiff                    | Done             |
+| setrange                 | Done             |
+| sinterstore              | Done             |
+| zpopmax                  | Done             |
+| georadius_ro             | Deprecated       |
+| georadius                | Deprecated       |
+| pfmerge                  | Done             |
+| bitcount                 | Done             |
+| sdiffstore               | Done             |
+| touch                    | Done             |
+| smismember               | Done             |
+| zremrangebylex           | Done             |
+| zrevrangebylex           | deprecated       |
+| lpushx                   | Done             |
+| copy                     | Done             |
+| hrandfield               | Done             |
+| lpos                     | Done             |
+| geopos                   | Done             |
+| xautoclaim               | Done             |
+| zmscore                  | Done             |
+| bitop                    | Done             |
+| lastsave                 | Done             |
+| geosearch                | Done             |
+| function delete          | Done             |
+| function dump            | Done             |
+| function flush           | Done             |
+| function kill            | Done             |
+| function list            | Done             |
+| function load            | Done             |
+| function restore         | Done             |
+| function stats           | Done             |
+| zlexcount                | Done             |
+| zrandmember              | Done             |
+| replicaof                | API not required |
+| bitfield_ro              | Done             |
+| fcall                    | Done             |
+| zdiffstore               | Done             |
+| move                     | Done             |
+| geohash                  | Done             |
+| bitpos                   | Done             |
+| substr                   | Deprecated       |
+| zdiff                    | Done             |
+| zrangestore              | Done             |
+| geodist                  | Done             |
+| georadiusbymember        | Deprecated       |
+| bzpopmax                 | Done             |
+| zinter                   | Done             |
+| georadiusbymember_ro     | Deprecated       |
+| sunsubscribe             | Not started      |
+| zunion                   | Done             |
+| sortstore                | Done             |
+| sort_ro                  | Done             |
+| fcall_ro                 | Done             |
+| lmpop                    | Done             |
+| geosearchstore           | Done             |
+| zintercard               | Done             |
+| zmpop                    | Done             |
+| bzmpop                   | Done             |
+| lcs                      | Done             |
+| lolwut                   | Done             |
+| expiretime               | Done             |
+| pexpiretime              | Done             |
+| hstrlen                  | Done             |
+| blmove                   | Done             |
+| blmpop                   | Done             |
+| brpoplpush               | deprecated       |
+| lmove                    | Done             |
+| sintercard               | Done             |
+| getdel                   | Done             |
+| getex                    | Done             |
+| quit                     | API not required |
 ### JSON Module
 
 | cmd type       | Python      | Node        | Java        | .NET        | Go          | PHP         |

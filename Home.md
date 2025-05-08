@@ -1,10 +1,10 @@
 | cmd type                 | Python           | Node             | Java             | .NET             | Go               | PHP              |
 | ------------------------ | --------- | ---------------- | ---------------- | ---------------- | ---------------- | ----------------  |
-| ping                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| info                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| Config get               | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| Config set               | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| Config rewrite           | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| ping                     | Done             | Done             | Done             | Not started      | Done        | Not started      |
+| info                     | Done             | Done             | Done             | Not started      | Done        | Not started      |
+| Config get               | Done             | Done             | Done             | Not started      | Done        | Not started      |
+| Config set               | Done             | Done             | Done             | Not started      | Done        | Not started      |
+| Config rewrite           | Done             | Done             | Done             | Not started      | Not started  | Not started      |
 | Config resetstat         | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | incrby                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | incr                     | Done             | Done             | Done             | Not started      | Done             | Not started      |

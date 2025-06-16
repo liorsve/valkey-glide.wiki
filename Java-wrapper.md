@@ -498,7 +498,7 @@ System.out.println("Pipeline Cluster Results: " + Arrays.toString(pipelineResult
 // Pipeline Cluster Results: ["OK", 125, "125", 1, 2, ["user2", "user1"]]
 ```
 
-### Multi-Node Support
+#### Multi-Node Support
 
 While atomic batches (transactions) are restricted to a single Valkey node— all commands must map to the same hash slot in cluster mode—non-atomic batches (pipelines) can span multiple nodes. This enables operations that involve keys located in different slots or even multi-node commands.
 
@@ -551,7 +551,7 @@ This can result in an unintended reordering of commands if the first command is 
 OK
 ```
 
-### Deprecation Notice
+#### Deprecation Notice
 
 * **Deprecated Classes:** `Transaction` and `ClusterTransaction` are deprecated in Glide 2.0.
 * **Replacement:** Use `Batch` or `ClusterBatch` with `isAtomic = true` to achieve transaction-like (atomic) behavior.

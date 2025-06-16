@@ -334,8 +334,7 @@ ClusterBatchOptions options = ClusterBatchOptions.builder()
     * Glide will automatically retry the failed command on the same node or the new master, depending on the topology update.
     * ⚠️ **Caveat**: Retried commands may arrive later than subsequent commands, leading to out-of-order execution if commands target the same slot.
 
-**Retry on Connection Errors**
-
+* **Retry on Connection Errors**
     * If a connection error occurs, the entire batch (or sub-pipeline, [Read more in Multi-Node support]())  is retried from the start.
     * ⚠️ **Caveat**: If the server received and processed some or all commands before the connection failure, retrying the batch may lead to duplicate executions.
 

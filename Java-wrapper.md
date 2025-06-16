@@ -262,12 +262,21 @@ try {
     // Example output: Batch execution aborted: WRONGTYPE: Operation against a key holding the wrong kind of value
 }
 ```
-##### `BatchOptions`
+###### `BatchOptions`
+Configuration for **standalone** batches.
 
 | Option    | Type      | Default                                       | Description                                                                                                          |
-|-----------|-----------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| `timeout` | `Integer` | Client-level request  timeout (e.g., 5000 ms) | Maximum time in milliseconds to wait for the batch response. If exceeded, a timeout error is returned for the batch. |
+|-----------|-----------|-----------------------------------------------|---------------------------------------------------|
+| `timeout` | `Integer` | Client-level request  timeout (e.g., 5000 ms) | Maximum time in milliseconds to wait for the batch response. <br> If exceeded, a timeout error is returned for the batch. |
 
+##### `ClusterBatchOptions`
+`Configuration for cluster batches.`
+
+|      Option     |             Type            |            Default            |                                                                            Description                                                                            |
+|:---------------:|:---------------------------:|:-----------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|    `timeout`    |          `Integer`          |    Client’s requestTimeout    |                                              Maximum time in milliseconds to wait for entire cluster batch response.                                              |
+| `retryStrategy` | `ClusterBatchRetryStrategy` | null (defaults to no retries) | Configures retry settings for server and connection errors. Not supported if<br>`isAtomic = true` — retry strategies only apply to non-atomic (pipeline) batches. |
+|     `route`     |      `SingleNodeRoute`      |              null             |                                                       Configures single-node routing for the batch request.                                                       |
 
 ## Client Usage
 

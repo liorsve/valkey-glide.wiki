@@ -193,7 +193,7 @@ Both modes leverage the same classes—Batch for standalone mode and ClusterBatc
 
 #### Classes and API
 ##### `Batch`
-For standalone (non-cluster, cluster mode disabled) clients.
+For **standalone** (non-cluster, cluster mode disabled) clients.
 ```java
 import glide.api.models.Batch;
 
@@ -203,6 +203,18 @@ Batch batch = new Batch(true);
 Batch pipeline = new Batch(false);
 ```
 
+##### `ClusterBatch`
+For **cluster** (cluster mode enabled) clients (Mirrors Batch but routes commands based on slot ownership, splitting into sub-pipelines if needed). 
+```java
+import glide.api.models.ClusterBatch;
+
+// Create an atomic cluster batch (must use keys mapping to same slot)
+ClusterBatch atomicCluster = new ClusterBatch(true);
+// Create a non-atomic cluster batch (pipeline may span multiple slots)
+ClusterBatch pipelineCluster = new ClusterBatch(false);
+```
+> **Note:** When isAtomic = true, all keys in the ClusterBatch must map to the same slot. Attempting to include keys from different slots will result in an exception.
+> If the client is configured to read from replicas (ReplicaPrefered, AZ_AFFINITY,  AZ_AFFINITY_REPLICAS_AND_PRIMARY) read commands may be routed to the replicas, in a round robin manner, if this behavior impacts your application, consider creating a dedicated client, with the desired ReadFrom configuration.
 
 
 ## Client Usage

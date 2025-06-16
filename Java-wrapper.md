@@ -230,7 +230,8 @@ CompletableFuture<Object[]> exec(Batch batch, boolean raiseOnError, BatchOptions
 CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError);
 CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError, ClusterBatchOptions options);
 ```
-** Behavior:** 
+
+**Behavior:** 
 
 * `raiseOnError = true`:
 When set to true, the first encountered error within the batch (after all configured retries and redirections have been executed) is raised as a RequestException.
@@ -276,7 +277,7 @@ Configuration for **standalone** batches.
 
 **`ClusterBatchOptions`**
 
-`Configuration for cluster batches.`
+Configuration for cluster batches.
 
 |      Option     |             Type            |            Default            |                                                                            Description                                                                            |
 |:---------------:|:---------------------------:|:-----------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------:|

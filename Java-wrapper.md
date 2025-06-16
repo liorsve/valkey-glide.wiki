@@ -329,7 +329,7 @@ ClusterBatchOptions options = ClusterBatchOptions.builder()
 
 **Retry Strategies (Cluster Only, Non-Atomic Batches)**
 
-**Retry on Server Errors**
+* **Retry on Server Errors**
     * Applies when a command fails with a retriable server error (e.g., `TRYAGAIN`).
     * Glide will automatically retry the failed command on the same node or the new master, depending on the topology update.
     * ⚠️ **Caveat**: Retried commands may arrive later than subsequent commands, leading to out-of-order execution if commands target the same slot.

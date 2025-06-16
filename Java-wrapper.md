@@ -192,6 +192,16 @@ Both modes leverage the same classes—Batch for standalone mode and ClusterBatc
 * See: [Valkey Pipelines](https://valkey.io/topics/pipelining/).
 
 #### Classes and API
+##### `Batch`
+For standalone (non-cluster, cluster mode disabled) clients.
+```java
+import glide.api.models.Batch;
+
+// Create an atomic batch (transaction)
+Batch batch = new Batch(true);
+// Create a non-atomic batch (pipeline)
+Batch pipeline = new Batch(false);
+```
 
 
 

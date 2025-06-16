@@ -566,9 +566,9 @@ OK
 * **Replacement:** Use `Batch` or `ClusterBatch` with `isAtomic = true` to achieve transaction-like (atomic) behavior.
 * **Migration Tips**:
 
-    1. Replace calls to `new Transaction()` with `new Batch(true)`.
-    2. Replace calls to `new ClusterTransaction()` with `new ClusterBatch(true)`.
-    3. Replace `client.exec(transaction)` with `client.exec(batch, raiseOnError)` or `client.exec(batch, raiseOnError, options)`.
+    *Replace calls to `new Transaction()` with `new Batch(true)`.
+    *Replace calls to `new ClusterTransaction()` with `new ClusterBatch(true)`.
+    *Replace `client.exec(transaction)` with `client.exec(batch, raiseOnError)` or `client.exec(batch, raiseOnError, options)`.
 
 ## Client Usage
 

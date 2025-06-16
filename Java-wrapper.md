@@ -174,7 +174,7 @@ Both modes leverage the same classes—Batch for standalone mode and ClusterBatc
 
 #### Key Concepts
 
-##### Atomic Batch (Transaction)
+**Atomic Batch (Transaction)**
 
 * Definition: A set of commands executed together as a single, indivisible operation.
 * Guarantees: Sequential execution without interruption. Other clients cannot interleave commands between the batched operations.
@@ -183,7 +183,7 @@ Both modes leverage the same classes—Batch for standalone mode and ClusterBatc
 * Use Case: When you need consistency and isolation.
 * See: [Valkey Transactions](https://valkey.io/topics/transactions/).
 
-##### Non-Atomic Batch (Pipeline)
+**Non-Atomic Batch (Pipeline)**
 
 * Definition: A group of commands sent in a single request, but executed without atomicity or isolation.
 * Behavior: Commands may be processed on different slots/nodes (in cluster mode), and other operations from different clients may interleave during execution.
@@ -192,7 +192,7 @@ Both modes leverage the same classes—Batch for standalone mode and ClusterBatc
 * See: [Valkey Pipelines](https://valkey.io/topics/pipelining/).
 
 #### Classes and API
-##### `Batch`
+**`Batch`**
 For **standalone** (non-cluster, cluster mode disabled) clients.
 ```java
 import glide.api.models.Batch;
@@ -204,7 +204,7 @@ Batch pipeline = new Batch(false);
 ```
 > Note: Standalone Batches are executed on primary node.
 
-##### `ClusterBatch`
+**`ClusterBatch`**
 For **cluster** (cluster mode enabled) clients (Mirrors Batch but routes commands based on slot ownership, splitting into sub-pipelines if needed, [Read more in Multi-Node support]()). 
 ```java
 import glide.api.models.ClusterBatch;
@@ -217,7 +217,7 @@ ClusterBatch pipelineCluster = new ClusterBatch(false);
 > **Note:** When `isAtomic = true`, all keys in the `ClusterBatch` must map to the same slot. Attempting to include keys from different slots will result in an exception. Read more in [Multi-Node support]().
 > If the client is configured to read from replicas (ReplicaPrefered, AZ_AFFINITY,  AZ_AFFINITY_REPLICAS_AND_PRIMARY) read commands may be routed to the replicas, in a round robin manner, if this behavior impacts your application, consider creating a dedicated client, with the desired ReadFrom configuration.
 
-##### Error handling - `Raise on Error`
+**Error handling - `Raise on Error`**
 Determines how errors are surfaced when calling `exec(...)`. It is passed directly:
 ```java
 // Standalone Mode
@@ -263,14 +263,14 @@ try {
 }
 ```
 
-##### `BatchOptions`
+**`BatchOptions`**
 Configuration for **standalone** batches.
 
 | Option    | Type      | Default                                       | Description                                                                                                          |
 |-----------|-----------|-----------------------------------------------|---------------------------------------------------|
 | `timeout` | `Integer` | Client-level request  timeout (e.g., 5000 ms) | Maximum time in milliseconds to wait for the batch response. If exceeded, a timeout error is returned for the batch. |
 
-##### `ClusterBatchOptions`
+**`ClusterBatchOptions`**
 `Configuration for cluster batches.`
 
 |      Option     |             Type            |            Default            |                                                                            Description                                                                            |
@@ -279,7 +279,7 @@ Configuration for **standalone** batches.
 | `retryStrategy` | `ClusterBatchRetryStrategy` | null (defaults to no retries) | Configures retry settings for server and connection errors. Not supported if<br>`isAtomic = true` — retry strategies only apply to non-atomic (pipeline) batches. |
 |     `route`     |      `SingleNodeRoute`      |              null             |                                                       Configures single-node routing for the batch request.                                                       |
 
-##### `ClusterBatchRetryStrategy`
+**`ClusterBatchRetryStrategy`**
 Defines retry behavior (only for **non-atomic** cluster batches). 
 |         Option         |    Type   | Default |                                                               Description                                                               |
 |:----------------------:|:---------:|:-------:|:---------------------------------------------------------------------------------------------------------------------------------------:|
@@ -296,7 +296,7 @@ ClusterBatchRetryStrategy retryStrategy = ClusterBatchRetryStrategy.builder()
 ```
 > **Note:** The ClusterBatchRetryStrategy configuration is only for non-atomic cluster batches, If provided for an atomic cluster batch (a cluster transaction), an error will be thrown.
 
-##### Full usage
+**Full usage**
 ```java
 import glide.api.models.ClusterBatchOptions;
 import glide.api.models.commands.batch.ClusterBatchRetryStrategy;
@@ -315,12 +315,12 @@ ClusterBatchOptions options = ClusterBatchOptions.builder()
 ```
 
 #### Configuration Details
-##### Timeout
+**Timeout**
 * Specifies the maximum time (in milliseconds) to wait for the batch (atomic or non-atomic) request to complete.
 * If the timeout is reached before receiving all responses, the batch fails with a timeout error.
 * Defaults to the client’s `requestTimeout` if not explicitly set.
 
-##### Retry Strategies (Cluster Only, Non-Atomic Batches) 
+***Retry Strategies (Cluster Only, Non-Atomic Batches) ***
 **Retry on Server Errors**
 * Applies when a command fails with a retriable server error (e.g., `TRYAGAIN`).
 * Glide will automatically retry the failed command on the same node or the new master, depending on the topology update.

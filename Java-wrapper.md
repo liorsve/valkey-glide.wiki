@@ -230,7 +230,7 @@ CompletableFuture<Object[]> exec(Batch batch, boolean raiseOnError, BatchOptions
 CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError);
 CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError, ClusterBatchOptions options);
 ```
-** Behavior: ** 
+** Behavior:** 
 
 * `raiseOnError = true`:
 When set to true, the first encountered error within the batch (after all configured retries and redirections have been executed) is raised as a RequestException.
@@ -329,15 +329,15 @@ ClusterBatchOptions options = ClusterBatchOptions.builder()
 
 **Retry Strategies (Cluster Only, Non-Atomic Batches)**
 
-* **Retry on Server Errors**
-** Applies when a command fails with a retriable server error (e.g., `TRYAGAIN`).
-** Glide will automatically retry the failed command on the same node or the new master, depending on the topology update.
-** ⚠️ **Caveat**: Retried commands may arrive later than subsequent commands, leading to out-of-order execution if commands target the same slot.
+**Retry on Server Errors**
+    * Applies when a command fails with a retriable server error (e.g., `TRYAGAIN`).
+    * Glide will automatically retry the failed command on the same node or the new master, depending on the topology update.
+    * ⚠️ **Caveat**: Retried commands may arrive later than subsequent commands, leading to out-of-order execution if commands target the same slot.
 
-* **Retry on Connection Errors**
+**Retry on Connection Errors**
 
-** If a connection error occurs, the entire batch (or sub-pipeline, [Read more in Multi-Node support]())  is retried from the start.
-** ⚠️ **Caveat**: If the server received and processed some or all commands before the connection failure, retrying the batch may lead to duplicate executions.
+    * If a connection error occurs, the entire batch (or sub-pipeline, [Read more in Multi-Node support]())  is retried from the start.
+    * ⚠️ **Caveat**: If the server received and processed some or all commands before the connection failure, retrying the batch may lead to duplicate executions.
 
 **Route (Cluster Only)**
 

@@ -322,7 +322,7 @@ ClusterBatchOptions options = ClusterBatchOptions.builder()
 ```
 
 #### Configuration Details
-##### Timeout
+**Timeout**
 
 * Specifies the maximum time (in milliseconds) to wait for the batch (atomic or non-atomic) request to complete.
 * If the timeout is reached before receiving all responses, the batch fails with a timeout error.

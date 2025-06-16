@@ -320,7 +320,7 @@ ClusterBatchOptions options = ClusterBatchOptions.builder()
 * If the timeout is reached before receiving all responses, the batch fails with a timeout error.
 * Defaults to the client’s `requestTimeout` if not explicitly set.
 
-***Retry Strategies (Cluster Only, Non-Atomic Batches) ***
+**Retry Strategies (Cluster Only, Non-Atomic Batches) **
 **Retry on Server Errors**
 * Applies when a command fails with a retriable server error (e.g., `TRYAGAIN`).
 * Glide will automatically retry the failed command on the same node or the new master, depending on the topology update.
@@ -330,7 +330,7 @@ ClusterBatchOptions options = ClusterBatchOptions.builder()
 * If a connection error occurs, the entire batch (or sub-pipeline, [Read more in Multi-Node support]())  is retried from the start.
 * ⚠️ **Caveat**: If the server received and processed some or all commands before the connection failure, retrying the batch may lead to duplicate executions.
 
-##### Route (Cluster Only)
+**Route (Cluster Only)**
 
 Configures single-node routing for the batch request. The client will send the batch to the specified node defined by `route`.
 If a redirection error occurs:
@@ -339,7 +339,7 @@ If a redirection error occurs:
 * **For Non-Atomic Batches (Pipelines):** only the commands that encountered redirection errors will be redirected.
 
 #### Usage Examples
-##### Standalone (Atomic Batch)
+**Standalone (Atomic Batch)**
 ```java
 import glide.api.GlideClient;
 import glide.api.models.configuration.GlideClientConfiguration;
@@ -377,7 +377,7 @@ try {
     System.err.println("Batch failed: " + e.getMessage());
 }
 ```
-##### Standalone (Non-Atomic Batch)
+**Standalone (Non-Atomic Batch)**
 ```java
 import glide.api.GlideClient;
 import glide.api.models.Batch;
@@ -407,7 +407,7 @@ System.out.println("Pipeline Results: " + Arrays.toString(results));
 // Pipeline Results: ["OK", "OK", "value1", "value2"]
 ```
 
-##### Cluster (Atomic Batch)
+**Cluster (Atomic Batch)**
 ```java
 import glide.api.models.ClusterBatch;
 import glide.api.models.ClusterBatchOptions;
@@ -451,7 +451,7 @@ try {
 ```
 > **Important:** If you attempt to include keys from different slots, the batch creation will throw an exception informing you that keys must map to the same slot when `isAtomic = true`.
 
-##### Cluster (Non-Atomic Batch / Pipeline)
+**Cluster (Non-Atomic Batch / Pipeline)**
 ```java
 import glide.api.models.ClusterBatch;
 import glide.api.models.ClusterBatchOptions;

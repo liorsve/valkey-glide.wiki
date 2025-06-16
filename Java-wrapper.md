@@ -192,7 +192,8 @@ Both modes leverage the same classes—Batch for standalone mode and ClusterBatc
 * See: [Valkey Pipelines](https://valkey.io/topics/pipelining/).
 
 #### Classes and API
-**`Batch`** <br>
+**`Batch`**
+
 For **standalone** (non-cluster, cluster mode disabled) clients.
 ```java
 import glide.api.models.Batch;
@@ -204,7 +205,8 @@ Batch pipeline = new Batch(false);
 ```
 > Note: Standalone Batches are executed on primary node.
 
-**`ClusterBatch`** <br>
+**`ClusterBatch`**
+
 For **cluster** (cluster mode enabled) clients (Mirrors Batch but routes commands based on slot ownership, splitting into sub-pipelines if needed, [Read more in Multi-Node support]()). 
 ```java
 import glide.api.models.ClusterBatch;
@@ -229,8 +231,8 @@ CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError);
 CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError, ClusterBatchOptions options);
 ```
 ** Behavior: ** 
-* `raiseOnError = true`:
 
+* `raiseOnError = true`:
 When set to true, the first encountered error within the batch (after all configured retries and redirections have been executed) is raised as a RequestException.
 
 * `raiseOnError = false`:
@@ -238,7 +240,7 @@ When set to true, the first encountered error within the batch (after all config
     * Each failed command’s error details appear as a RequestException instance in the corresponding position of the returned Object[].
     * Allows processing of both successful and failed commands together.
 
-**Example: **
+**Example:**
 ```java
 // Cluster pipeline with raiseOnError = false
 ClusterBatch batch = new ClusterBatch(false);
@@ -265,6 +267,7 @@ try {
 ```
 
 **`BatchOptions`**
+
 Configuration for **standalone** batches.
 
 | Option    | Type      | Default                                       | Description                                                                                                          |
@@ -272,6 +275,7 @@ Configuration for **standalone** batches.
 | `timeout` | `Integer` | Client-level request  timeout (e.g., 5000 ms) | Maximum time in milliseconds to wait for the batch response. If exceeded, a timeout error is returned for the batch. |
 
 **`ClusterBatchOptions`**
+
 `Configuration for cluster batches.`
 
 |      Option     |             Type            |            Default            |                                                                            Description                                                                            |
@@ -298,6 +302,7 @@ ClusterBatchRetryStrategy retryStrategy = ClusterBatchRetryStrategy.builder()
 > **Note:** The ClusterBatchRetryStrategy configuration is only for non-atomic cluster batches, If provided for an atomic cluster batch (a cluster transaction), an error will be thrown.
 
 **Full usage**
+
 ```java
 import glide.api.models.ClusterBatchOptions;
 import glide.api.models.commands.batch.ClusterBatchRetryStrategy;
@@ -317,17 +322,20 @@ ClusterBatchOptions options = ClusterBatchOptions.builder()
 
 #### Configuration Details
 **Timeout**
+
 * Specifies the maximum time (in milliseconds) to wait for the batch (atomic or non-atomic) request to complete.
 * If the timeout is reached before receiving all responses, the batch fails with a timeout error.
 * Defaults to the client’s `requestTimeout` if not explicitly set.
 
 **Retry Strategies (Cluster Only, Non-Atomic Batches) **
+
 **Retry on Server Errors**
 * Applies when a command fails with a retriable server error (e.g., `TRYAGAIN`).
 * Glide will automatically retry the failed command on the same node or the new master, depending on the topology update.
 * ⚠️ **Caveat**: Retried commands may arrive later than subsequent commands, leading to out-of-order execution if commands target the same slot.
 
 **Retry on Connection Errors**
+
 * If a connection error occurs, the entire batch (or sub-pipeline, [Read more in Multi-Node support]())  is retried from the start.
 * ⚠️ **Caveat**: If the server received and processed some or all commands before the connection failure, retrying the batch may lead to duplicate executions.
 

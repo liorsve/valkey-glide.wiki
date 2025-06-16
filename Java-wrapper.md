@@ -263,7 +263,7 @@ try {
 }
 ```
 
-###### `BatchOptions`
+##### `BatchOptions`
 Configuration for **standalone** batches.
 
 | Option    | Type      | Default                                       | Description                                                                                                          |
@@ -296,7 +296,7 @@ ClusterBatchRetryStrategy retryStrategy = ClusterBatchRetryStrategy.builder()
 ```
 > **Note:** The ClusterBatchRetryStrategy configuration is only for non-atomic cluster batches, If provided for an atomic cluster batch (a cluster transaction), an error will be thrown.
 
-##### Full usage:
+##### Full usage
 ```java
 import glide.api.models.ClusterBatchOptions;
 import glide.api.models.commands.batch.ClusterBatchRetryStrategy;

@@ -218,6 +218,7 @@ ClusterBatch pipelineCluster = new ClusterBatch(false);
 > If the client is configured to read from replicas (ReplicaPrefered, AZ_AFFINITY,  AZ_AFFINITY_REPLICAS_AND_PRIMARY) read commands may be routed to the replicas, in a round robin manner, if this behavior impacts your application, consider creating a dedicated client, with the desired ReadFrom configuration.
 
 **Error handling - `Raise on Error`**
+
 Determines how errors are surfaced when calling `exec(...)`. It is passed directly:
 ```java
 // Standalone Mode

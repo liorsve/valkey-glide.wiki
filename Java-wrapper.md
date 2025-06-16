@@ -530,10 +530,10 @@ Glide distinguishes between different types of errors and handles them as follow
 * **Redirection Errors (e.g., `MOVED` or `ASK`):**
     These are always handled automatically. Glide will update the topology map if needed and redirect the command to the appropriate node, regardless of the retry configuration.
 * **Retriable Server Errors (e.g., `TRYAGAIN`):**
-    If the `retryServerError` option is enabled in the batch's retry strategy, Glide will retry commands that fail with retriable server errors. 
+    If the `retryServerError` option is enabled in the batch's retry strategy, Glide will retry commands that fail with retriable server errors. <br>
     ⚠️ Retrying may cause out-of-order execution for commands targeting the same slot.
 * **Connection Errors:**
-    If the `retryConnectionError` option is enabled, Glide will retry the batch if a connection failure occurs. 
+    If the `retryConnectionError` option is enabled, Glide will retry the batch if a connection failure occurs. <br>
     ⚠️ Retrying after a connection error may result in duplicate executions, since the server might have already received and processed the request before the error occurred.
 
 Retry strategies are currently supported only for **non-atomic (pipeline) cluster batches.** You can configure these using the `ClusterBatchRetryStrategy` options:

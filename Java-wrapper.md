@@ -202,6 +202,7 @@ Batch batch = new Batch(true);
 // Create a non-atomic batch (pipeline)
 Batch pipeline = new Batch(false);
 ```
+> Note: Standalone Batches are executed on primary node.
 
 ##### `ClusterBatch`
 For **cluster** (cluster mode enabled) clients (Mirrors Batch but routes commands based on slot ownership, splitting into sub-pipelines if needed). 
@@ -213,8 +214,59 @@ ClusterBatch atomicCluster = new ClusterBatch(true);
 // Create a non-atomic cluster batch (pipeline may span multiple slots)
 ClusterBatch pipelineCluster = new ClusterBatch(false);
 ```
-> **Note:** When isAtomic = true, all keys in the ClusterBatch must map to the same slot. Attempting to include keys from different slots will result in an exception.
+> **Note:** When `isAtomic = true`, all keys in the `ClusterBatch` must map to the same slot. Attempting to include keys from different slots will result in an exception.
 > If the client is configured to read from replicas (ReplicaPrefered, AZ_AFFINITY,  AZ_AFFINITY_REPLICAS_AND_PRIMARY) read commands may be routed to the replicas, in a round robin manner, if this behavior impacts your application, consider creating a dedicated client, with the desired ReadFrom configuration.
+
+##### Error handling - `Raise on Error`
+Determines how errors are surfaced when calling `exec(...)`. It is passed directly:
+```java
+// Standalone Mode
+CompletableFuture<Object[]> exec(Batch batch, boolean raiseOnError);
+CompletableFuture<Object[]> exec(Batch batch, boolean raiseOnError, BatchOptions options);
+// Cluster Mode
+CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError);
+CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError, ClusterBatchOptions options);
+```
+** Behavior: ** 
+* `raiseOnError = true`:
+
+When set to true, the first encountered error within the batch (after all configured retries and redirections have been executed) is raised as a RequestException.
+
+* `raiseOnError = false`:
+    * When set to false, errors are returned as part of the response array rather than thrown.
+    * Each failed command’s error details appear as a RequestException instance in the corresponding position of the returned Object[].
+    * Allows processing of both successful and failed commands together.
+
+**Example: **
+```java
+// Cluster pipeline with raiseOnError = false
+ClusterBatch batch = new ClusterBatch(false);
+batch.set("key", "value")          // OK
+      .lpop("key")                 // WRONGTYPE error (not a list)
+      .rename("non-existing-key", "{non-existing-key}:1"); // NO SUCH KEY error
+var res = glideClusterClient.exec(batch, false).get();
+System.out.println("Result is: " + Arrays.toString(res));
+// Output: Result is: [OK, glide.api.models.exceptions.RequestException: WRONGTYPE: Operation against a key holding the wrong kind of value, glide.api.models.exceptions.RequestException: An error was signalled by the server: - ResponseError: no such key]
+```
+```java
+// Transaction with raiseOnError = true
+Batch batch = new Batch(true)
+    .set("keyA", "valueA")        // OK
+    .lpop("keyA")                 // WRONGTYPE error (not a list)
+    .get("keyB");                 // Would be queued but not executed if error occurs first
+
+try {
+    Object[] results = glideClient.exec(batch, true).get();
+} catch (RequestException e) {
+    System.err.println("Batch execution aborted: " + e.getMessage());
+    // Example output: Batch execution aborted: WRONGTYPE: Operation against a key holding the wrong kind of value
+}
+```
+##### `BatchOptions`
+
+| Option    | Type      | Default                                       | Description                                                                                                          |
+|-----------|-----------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| `timeout` | `Integer` | Client-level request  timeout (e.g., 5000 ms) | Maximum time in milliseconds to wait for the batch response. If exceeded, a timeout error is returned for the batch. |
 
 
 ## Client Usage

@@ -159,101 +159,41 @@ client.get(gs(byteKey)).get();              // "GlideString value" as a GlideStr
 client.get(gs(byteKey)).get().getString();  // "GlideString value" as a String
 ```
 
-### Transaction
+### Batch and Pipelining (Glide 2.0)
 
-A transaction in Valkey Glide allows you to execute a group of commands in a single, atomic step. This ensures that all commands in the transaction are executed sequentially and without interruption. See [Valkey Transactions](https://valkey.io/topics/transactions).
+In Valkey Glide 2.0, the concept of Batch and ClusterBatch replaces the previous Transaction and ClusterTransaction APIs. 
+This change provides greater flexibility by supporting both atomic batches (Transactions) and non-atomic batches (Pipelining), while ensuring easy configuration and clear, detailed examples for each scenario.
 
+#### Overview
+Glide 2.0 introduces a robust Batch API with two primary modes:
 
-This is equivalent to the Valkey commands [MULTI](https://valkey.io/commands/multi/) / [EXEC](https://valkey.io/commands/exec/).
+* Atomic Batch: Guarantees that all commands in a batch execute as a single, atomic unit. No other commands can interleave (similar to [MULTI](https://valkey.io/commands/multi/)/[EXEC](https://valkey.io/commands/exec/)).
+* Non-Atomic Batch (Pipeline): Sends multiple commands in one request without atomic guarantees. Commands can span multiple slots/nodes in a cluster and do not block other operations from being processed between them.
 
-#### Modes of Operation
+Both modes leverage the same classes—Batch for standalone mode and ClusterBatch for cluster mode—distinguished by an isAtomic flag. Extra configuration is provided via BatchOptions or ClusterBatchOptions, allowing control over timeouts, routings, and retry strategies.
 
-There are two primary modes for handling transactions in Glide:
+#### Key Concepts
 
-1. **Standalone Mode:** Use the `Transaction` class.
-2. **Cluster Mode:** Use the `ClusterTransaction` class.
+##### Atomic Batch (Transaction)
 
+* Definition: A set of commands executed together as a single, indivisible operation.
+* Guarantees: Sequential execution without interruption. Other clients cannot interleave commands between the batched operations.
+* Slot Constraint (Cluster Mode): When running against a cluster, all keys in an atomic batch must map to the same hash slot. Mixing keys from different slots will cause the transaction to fail.
+* Underlying Valkey: Equivalent to [MULTI](https://valkey.io/commands/multi/)/[EXEC](https://valkey.io/commands/exec/) Valkey commands.
+* Use Case: When you need consistency and isolation.
+* See: [Valkey Transactions](https://valkey.io/topics/transactions/).
 
+##### Non-Atomic Batch (Pipeline)
 
-#### Reusing Transaction Objects
+* Definition: A group of commands sent in a single request, but executed without atomicity or isolation.
+* Behavior: Commands may be processed on different slots/nodes (in cluster mode), and other operations from different clients may interleave during execution.
+* Underlying Valkey: Similar to pipelining, minimizing round-trip latencies by sending all commands at once.
+* Use Case: Bulk reads or writes where each command is independent.
+* See: [Valkey Pipelines](https://valkey.io/topics/pipelining/).
 
-Transaction objects can be reused. If you need to execute a particular group of commands multiple times, you can simply resend the same transaction object.
-
-
-#### Example Usage
-
-Here's a simple example demonstrating how to create and execute a transaction in standalone mode:
-
-```java
-import glide.api.models.Transaction;
-
-// Initialize a transaction object
-Transaction transaction = new Transaction();
-
-// Add commands to the transaction
-transaction.set("key", "value");
-transaction.select(1);  // Standalone command
-transaction.get("key");
-
-// Execute the transaction
-Object[] result = client.exec(transaction).get();
-System.out.println(Arrays.toString(result)); // Output: [OK, OK, None]
-```
-
-#### Command Chaining
-
-Valkey Glide supports command chaining within a transaction, allowing for a more concise and readable code. Here's how you can use chaining in transactions:
-
-```java
-import glide.api.models.ClusterTransaction;
-
-// Initialize a cluster transaction object
-ClusterTransaction transaction = new ClusterTransaction();
-
-// Chain commands
-transaction.set("key", "value").get("key");
-
-// Execute the transaction
-Object[] result = client.exec(transaction).get();
-System.out.println(Arrays.toString(result)); // Output: [OK, "value"]
-```
-
-**Cluster Mode Considerations:** When using `ClusterTransaction`, all keys in the transaction must be mapped to the same slot.
+#### Classes and API
 
 
-#### Detailed Steps:
-
-**Create a Transaction Object:** Initialize either a `Transaction` or a `ClusterTransaction` object.
-
-For a client with cluster-mode disabled: 
-```java
-import glide.api.models.Transaction;
-
-Transaction transaction = new Transaction();  // For standalone mode
-```
-
-For a client with cluster-mode enabled: 
-```java
-import glide.api.models.ClusterTransaction;
-
-ClusterTransaction transaction = new ClusterTransaction();  // For cluster mode
-```
-**Adding Commands:** Use the transaction object to queue up the desired commands.
-```java
-transaction.set("key", "value");
-transaction.get("key");
-```
-**Executing the Transaction:** Use the `exec` method of the Valkey Glide client to execute the transaction.
-```java
-client.exec(transaction).get();
-```
-
-**Handling Results:** The result of the transaction execution will be a list of responses corresponding to each command in the transaction.
-```java
-Object[] result = client.exec(transaction).get();
-System.out.println(result[0]); // Output: OK
-System.out.println(result[1]); // Output: "value"
-```
 
 ## Client Usage
 

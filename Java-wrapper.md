@@ -192,7 +192,7 @@ Both modes leverage the same classes—Batch for standalone mode and ClusterBatc
 * See: [Valkey Pipelines](https://valkey.io/topics/pipelining/).
 
 #### Classes and API
-**`Batch`**
+**`Batch`** <br>
 For **standalone** (non-cluster, cluster mode disabled) clients.
 ```java
 import glide.api.models.Batch;
@@ -204,7 +204,7 @@ Batch pipeline = new Batch(false);
 ```
 > Note: Standalone Batches are executed on primary node.
 
-**`ClusterBatch`**
+**`ClusterBatch`** <br>
 For **cluster** (cluster mode enabled) clients (Mirrors Batch but routes commands based on slot ownership, splitting into sub-pipelines if needed, [Read more in Multi-Node support]()). 
 ```java
 import glide.api.models.ClusterBatch;

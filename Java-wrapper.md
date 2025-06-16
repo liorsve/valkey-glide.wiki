@@ -288,6 +288,7 @@ Configuration for cluster batches.
 
 
 **`ClusterBatchRetryStrategy`**
+
 Defines retry behavior (only for **non-atomic** cluster batches). 
 |         Option         |    Type   | Default |                                                               Description                                                               |
 |:----------------------:|:---------:|:-------:|:---------------------------------------------------------------------------------------------------------------------------------------:|

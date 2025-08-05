@@ -1,3 +1,9 @@
+"✓" (Done)
+"⭕" (Not started)
+"⏳" (In Progress)
+"⛔" (Deprecated)
+"⚪" (API not required/Not needed/N/A)
+
 | cmd type | Python | Node | Java | .NET | Go | PHP |
 | -------- | ------ | ---- | ---- | ---- | -- | --- |
 | ping | ✓ | ✓ | ✓ | ✓ | ✓ | ⭕ |

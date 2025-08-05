@@ -1,8 +1,11 @@
-"✓" (Done)
-"⭕" (Not started)
-"⏳" (In Progress)
-"⛔" (Deprecated)
-"⚪" (API not required/Not needed/N/A)
+### Symbol Key
+- **✓** – Implemented  
+- **⭕** – Not Started  
+- **⏳** – In Progress  
+- **⛔** – Deprecated  
+- **⚪** – Not Required  
+
+</details>
 
 | cmd type | Python | Node | Java | .NET | Go | PHP |
 | -------- | ------ | ---- | ---- | ---- | -- | --- |

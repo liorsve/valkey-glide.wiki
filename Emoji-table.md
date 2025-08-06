@@ -2,8 +2,8 @@
 - **✓** – Implemented  
 - **⭕** – Not Started  
 - **⏳** – In Progress  
-- **⛔** – Deprecated  
-- **⚪** – Not Required  
+- **⛔** – Deprecated / Won't do   
+- **⚪** – API Not Required  
 
 
 | cmd type | Python | Node | Java | .NET | Go | PHP | Python sync |

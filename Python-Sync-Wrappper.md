@@ -212,11 +212,11 @@ Configuration for cluster batches.
 |      Option     |             Type            |            Default            |                                                                            Description                                                                            |
 |:---------------:|:---------------------------:|:-----------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 |    `timeout`    |          `Integer`          |    Client’s requestTimeout    |                                              Maximum time in milliseconds to wait for entire cluster batch response.                                              |
-| `retryStrategy` | `ClusterBatchRetryStrategy` | null (defaults to no retries) | Configures retry settings for server and connection errors. Not supported if<br>`isAtomic = true` — retry strategies only apply to non-atomic (pipeline) batches. |
+| `retryStrategy` | `BatchRetryStrategy` | null (defaults to no retries) | Configures retry settings for server and connection errors. Not supported if<br>`isAtomic = true` — retry strategies only apply to non-atomic (pipeline) batches. |
 |     `route`     |      `SingleNodeRoute`      |              null             |                                                       Configures single-node routing for the batch request.                                                       |
 
 
-**`ClusterBatchRetryStrategy`**
+**`BatchRetryStrategy`**
 
 Defines retry behavior (only for **non-atomic** cluster batches). 
 |         Option         |    Type   | Default |                                                               Description                                                               |
@@ -229,7 +229,7 @@ from glide_sync import BatchRetryStrategy
 
 retry_strategy = BatchRetryStrategy(retry_server_error=True, retry_connection_error= False)
 ```
-> **Note:** The ClusterBatchRetryStrategy configuration is only for non-atomic cluster batches, If provided for an atomic cluster batch (a cluster transaction), an error will be thrown.
+> **Note:** The BatchRetryStrategy configuration is only for non-atomic cluster batches, If provided for an atomic cluster batch (a cluster transaction), an error will be thrown.
 
 **Full usage**
 
@@ -386,7 +386,7 @@ from glide_sync import (
     GlideClusterClient,
     ClusterBatch,
     ClusterBatchOptions,
-    ClusterBatchRetryStrategy
+    BatchRetryStrategy
 )
 
 # Initialize cluster client configuration
@@ -399,7 +399,7 @@ config = GlideClusterClientConfiguration(addresses)
 glideClusterClient = GlideClusterClient.create(config)
 
 # Configure retry strategy and pipeline options
-retry_strategy = ClusterBatchRetryStrategy(
+retry_strategy = BatchRetryStrategy(
     retry_server_error=False,
     retry_connection_error=True
 )
@@ -437,7 +437,7 @@ When Glide processes a pipeline:
 
 **Retry Strategy in Pipelines**
 
-When errors occur during pipeline execution, Glide handles them efficiently and granularly — each command in the pipeline receives its own response, whether successful or not. This means pipeline execution is not all-or-nothing: some commands may succeed while others may return errors (See the ClusterBatchRetryStrategy configuration and error handling details in the [classes and API section](https://github.com/valkey-io/valkey-glide/wiki/Python-Sync-Wrapper#classes-and-api) for how to handle these errors programmatically).
+When errors occur during pipeline execution, Glide handles them efficiently and granularly — each command in the pipeline receives its own response, whether successful or not. This means pipeline execution is not all-or-nothing: some commands may succeed while others may return errors (See the BatchRetryStrategy configuration and error handling details in the [classes and API section](https://github.com/valkey-io/valkey-glide/wiki/Python-Sync-Wrapper#classes-and-api) for how to handle these errors programmatically).
 
 Glide distinguishes between different types of errors and handles them as follows:
 
@@ -450,7 +450,7 @@ Glide distinguishes between different types of errors and handles them as follow
     If the `retryConnectionError` option is enabled, Glide will retry the batch if a connection failure occurs. <br>
     ⚠️ Retrying after a connection error may result in duplicate executions, since the server might have already received and processed the request before the error occurred.
 
-Retry strategies are currently supported only for **non-atomic (pipeline) cluster batches.** You can configure these using the `ClusterBatchRetryStrategy` options:
+Retry strategies are currently supported only for **non-atomic (pipeline) cluster batches.** You can configure these using the `BatchRetryStrategy` options:
 
 * `retryServerError:` Retry on server errors.
 * `retryConnectionError:` Retry on connection failures.

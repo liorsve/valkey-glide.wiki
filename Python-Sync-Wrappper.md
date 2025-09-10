@@ -16,7 +16,7 @@ The `NodeAddress` class represents the host and port of a cluster node. The host
 #### Example - Connecting to a cluster
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClusterClient,
     GlideClusterClientConfiguration,
     NodeAddress
@@ -25,7 +25,7 @@ from glide import (
 addresses = [NodeAddress(host="address.example.com", port=6379)]
 client_config = GlideClusterClientConfiguration(addresses)
 
-client = await GlideClusterClient.create(client_config)
+client = GlideClusterClient.create(client_config)
 ```
 
 #### Request Routing
@@ -51,7 +51,7 @@ Valkey GLIDE also supports Standalone deployments, where the database is hosted 
 #### **Example - Connecting to a standalone** 
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClient,
     GlideClientConfiguration,
     NodeAddress
@@ -64,7 +64,7 @@ addresses = [
   ]
 client_config = GlideClientConfiguration(addresses)
 
-client = await GlideClient.create(client_config)
+client = GlideClient.create(client_config)
 ```
 
 ## Valkey commands
@@ -107,7 +107,7 @@ Both modes leverage the same classes— `Batch` for standalone mode and `Cluster
 
 For **standalone** (non-cluster, cluster mode disabled) clients.
 ```python
-from glide import Batch
+from glide_sync import Batch
 
 # Create an atomic batch (transaction)
 batch = Batch(True)
@@ -120,7 +120,7 @@ batch = Batch(False)
 
 For **cluster** (cluster mode enabled) clients (Mirrors `Batch` but routes commands based on slot ownership, splitting into sub-pipelines if needed, [Read more in Multi-Node support](https://github.com/valkey-io/valkey-glide/wiki/Python-sync-Wrapper#multi-node-support)). 
 ```python
-from glide import ClusterBatch
+from glide_sync import ClusterBatch
 
 # Create an atomic cluster batch (must use keys mapping to same slot)
 batch = ClusterBatch(True)
@@ -135,7 +135,7 @@ const batch = ClusterBatch(False)
 Determines how errors are surfaced when calling `exec(...)`. It is passed directly:
 ```python
 # Standalone Mode
-async def exec(
+def exec(
     self,
     batch: Batch,
     raise_on_error: bool,
@@ -143,7 +143,7 @@ async def exec(
 )
 
 # Cluster Mode
-async def exec(
+def exec(
     self,
     batch: ClusterBatch,
     raise_on_error: bool,
@@ -171,7 +171,7 @@ batch.lpop(key)
 batch.delete([key])
 batch.rename(key, key2)
 
-result = await GlideClusterClient.exec(batch, raise_on_error=False)
+result = GlideClusterClient.exec(batch, raise_on_error=False)
 print("Result is:", result)
 # Output: Result is: ['OK', RequestError('WRONGTYPE: Operation against a key holding the wrong kind of value'), 1, RequestError('An error was signalled by the server: - ResponseError: no such key')]
 ```
@@ -185,7 +185,7 @@ batch.delete([key])
 batch.rename(key, key2)
 
 try: 
-    await GlideClient.exec(batch, raise_on_error=False)
+    GlideClient.exec(batch, raise_on_error=False)
 except RequestsError as e: 
     print("Batch execution aborted:", e)
 # Output: Batch execution aborted: WRONGTYPE: Operation against a key holding the wrong kind of value
@@ -200,7 +200,7 @@ Configuration for **standalone** batches.
 | `timeout` | `Integer` | Client-level request  timeout (e.g., 5000 ms) | Maximum time in milliseconds to wait for the batch response. If exceeded, a timeout error is returned for the batch. |
 
 ```python
-from glide import BatchOptions
+from glide_sync import BatchOptions
 
 batch_options = BatchOptions(timeout=2000) # 2 seconds
 ```
@@ -225,7 +225,7 @@ Defines retry behavior (only for **non-atomic** cluster batches).
 | `retryConnectionError` | `boolean` | `false` | Retry entire batch on connection failures. May cause duplicate executions since server might have processed the request before failure. |
 
 ```python
-from glide import BatchRetryStrategy
+from glide_sync import BatchRetryStrategy
 
 retry_strategy = BatchRetryStrategy(retry_server_error=True, retry_connection_error= False)
 ```
@@ -234,7 +234,7 @@ retry_strategy = BatchRetryStrategy(retry_server_error=True, retry_connection_er
 **Full usage**
 
 ```python
-from glide import ClusterBatchOptions, BatchRetryStrategy
+from glide_sync import ClusterBatchOptions, BatchRetryStrategy
 
 retry_strategy = BatchRetryStrategy(retry_server_error=True, retry_connection_error=False)
 options = ClusterBatchOptions(retry_strategy=retry_strategy)
@@ -269,7 +269,7 @@ If a redirection error occurs:
 #### Usage Examples
 **Standalone (Atomic Batch)**
 ```python
-from glide import (
+from glide_sync import (
  GlideClientConfiguration,
  NodeAddress,
  GlideClient,
@@ -284,7 +284,7 @@ addresses = [
 config = GlideClientConfiguration(addresses)
 
  # Initialize client
-client = await GlideClient.create(config)
+client = GlideClient.create(config)
 
  # Configure batch options
 options = BatchOptions(timeout=2000)
@@ -299,7 +299,7 @@ atomic_batch.get("account:source")
 
 try: 
     # Execute with raiseOnError = true
-    results = await client.exec(atomic_batch, raise_on_error=True, options=options)
+    results = client.exec(atomic_batch, raise_on_error=True, options=options)
     print("Atomic Batch Results:", results)
     # Expected output: Atomic Batch Results: ['OK', 'OK', 50, 50, '50']
  except RequestError as e:
@@ -307,7 +307,7 @@ try:
 ```
 **Standalone (Non-Atomic Batch)**
 ```python
-from glide import (
+from glide_sync import (
     GlideClientConfiguration,
     NodeAddress,
     GlideClient,
@@ -322,7 +322,7 @@ addresses = [
 config = GlideClientConfiguration(addresses)
 
 # Initialize client
-client = await GlideClient.create(config)
+client = GlideClient.create(config)
 
 # Configure batch options
 options = BatchOptions(timeout=2000)  # 2-second timeout
@@ -335,14 +335,14 @@ pipeline.get("temp:key1")
 pipeline.get("temp:key2")
 
 # Execute with raise_on_error = False
-results = await client.exec(pipeline, raise_on_error=False, options=options)
+results = client.exec(pipeline, raise_on_error=False, options=options)
 print("Pipeline Results:", results)
 # Expected output: Pipeline Results: ['OK', 'OK', 'value1', 'value2']
 ```
 
 **Cluster (Atomic Batch)**
 ```python
-from glide import (
+from glide_sync import (
     GlideClusterClientConfiguration,
     NodeAddress,
     GlideClusterClient,
@@ -357,7 +357,7 @@ addresses = [
 config = GlideClusterClientConfiguration(addresses)
 
 # Initialize client
-glideClusterClient = await GlideClusterClient.create(config)
+glideClusterClient = GlideClusterClient.create(config)
 
 # Configure atomic batch options
 options = ClusterBatchOptions(timeout=3000)  # 3-second timeout
@@ -370,7 +370,7 @@ atomicClusterBatch.get("user:100:visits")
 
 try:
     # Execute with raise_on_error = True
-    clusterResults = await glideClusterClient.exec(atomicClusterBatch, raise_on_error=True, options=options)
+    clusterResults = glideClusterClient.exec(atomicClusterBatch, raise_on_error=True, options=options)
     print("Atomic Cluster Batch:", clusterResults)
     # Expected output: Atomic Cluster Batch: ['OK', 6, '6']
 except RequestError as e:
@@ -380,7 +380,7 @@ except RequestError as e:
 
 **Cluster (Non-Atomic Batch / Pipeline)**
 ```python
-from glide import (
+from glide_sync import (
     GlideClusterClientConfiguration,
     NodeAddress,
     GlideClusterClient,
@@ -396,7 +396,7 @@ addresses = [
 config = GlideClusterClientConfiguration(addresses)
 
 # Initialize client
-glideClusterClient = await GlideClusterClient.create(config)
+glideClusterClient = GlideClusterClient.create(config)
 
 # Configure retry strategy and pipeline options
 retry_strategy = ClusterBatchRetryStrategy(
@@ -419,7 +419,7 @@ pipeline_cluster.lpush("recent:logins", ["user2"])
 pipeline_cluster.lrange("recent:logins", 0, 1)
 
 # Execute with raise_on_error = False
-pipeline_results = await glideClusterClient.exec(pipeline_cluster, raise_on_error=False, options=pipeline_options)
+pipeline_results = glideClusterClient.exec(pipeline_cluster, raise_on_error=False, options=pipeline_options)
 print("Pipeline Cluster Results:", pipeline_results)
 # Expected output: Pipeline Cluster Results: ['OK', 125, '125', 1, 2, ['user2', 'user1']]
 ```
@@ -487,125 +487,6 @@ OK
     * Replace calls to `new ClusterTransaction()` with `new ClusterBatch(true)`.
     * Replace `client.exec(transaction)` with `client.exec(batch, raiseOnError)` or `client.exec(batch, raiseOnError, options)`.
 
-### OpenTelemetry (GLIDE 2.0)
-
-Observability is consistently one of the top feature requests by customers. Valkey GLIDE 2.0 introduces support for [OpenTelemetry (OTel)](https://opentelemetry.io/), enabling developers to gain deep insights into client-side performance and behavior in distributed systems.
-OTel is an open source, vendor-neutral framework that provides APIs, SDKs, and tools for generating, collecting, and exporting telemetry data—such as traces, metrics, and logs. It supports multiple programming languages and integrates with various observability backends like Prometheus, Jaeger, and AWS CloudWatch.
-
-#### How It Works
-
-GLIDE's OpenTelemetry integration is designed to be both powerful and easy to adopt. Once an OTel collector endpoint is configured, GLIDE begins emitting default metrics and traces automatically—no additional code changes are required. This simplifies the path to observability best practices and minimizes disruption to existing workflows.
-
-#### Metrics Overview
-
-GLIDE emits several built-in metrics out of the box. These metrics can be used to build dashboards, configure alerts, and monitor performance trends:
-
-* **Timeouts**: Number of requests that exceeded their timeout duration.
-* **Retries**: Count of operations retried due to transient errors or topology changes.
-* **Moved Errors**: Number of MOVED responses received, indicating key reallocation in the cluster.
-
-These metrics are emitted to your configured OpenTelemetry collector and can be viewed in any supported backend (Prometheus, CloudWatch, etc.).
-
-#### Tracing Integration
-
-GLIDE creates a **trace span for each Valkey command**, giving detailed visibility into client-side performance. Each trace captures:
-
-* The **entire command lifecycle**: from creation to completion or failure.
-* A nested **`send_command` span**, measuring communication time with the Valkey server.
-* A **status tag** indicating success or error for each span, helping you identify failure patterns.
-
-This distinction helps developers separate client-side queuing latency from server communication delays, making it easier to troubleshoot performance issues.
-
-**⚠ Note:**
-Some advanced commands are not yet included in tracing instrumentation:
-* The SCAN family of commands (SCAN, SSCAN, HSCAN, ZSCAN)
-* Lua scripting commands (EVAL, EVALSHA)
-
-Support for these commands will be added in a future version as we continue to expand tracing coverage.
-
-Even with these exceptions, GLIDE 2.0 provides comprehensive insights across the vast majority of standard operations, making it easy to adopt observability best practices with minimal effort.
-
-#### Getting Started
-
-To begin collecting telemetry data with GLIDE 2.0:
-
-* Set up an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) to receive trace and metric data.
-* Configure the GLIDE client with the endpoint to your collector.
-* Alternatively, you can configure GLIDE to export telemetry data directly to a local file for development or debugging purposes, without requiring a running collector.
-
-GLIDE does not export data directly to third-party services—instead, it sends data to your collector, which routes it to your backend (e.g., CloudWatch, Prometheus, Jaeger).
-
-#### Supported Collector Protocols
-
-You can configure the OTel collector endpoint using one of the following protocols:
-
-* `http://` or `https://` - Send data via HTTP(S)
-* `grpc://` - Use gRPC for efficient telemetry transmission
-* `file://` - Write telemetry data to a local file (ideal for local dev/debugging)
-
-#### Optional Parameters
-
-When initializing OpenTelemetry, you can customize behavior using the `openTelemetryConfig` object.
-**Note**: Both `traces` and `metrics` are optional—but **at least one must be provided** in the `openTelemetryConfig`. If neither is set, OpenTelemetry will not emit any data.
-
-#### Tracing
-```python
-openTelemetryConfig.traces
-```
-
-* **endpoint** (required): The trace collector endpoint.
-* **samplePercentage** (optional): Percentage (0–100) of commands to sample for tracing. Default: `1`.
-  * For production, a low sampling rate (1–5%) is recommended to balance performance and insight.
-
-#### Metrics
-```python
-openTelemetryConfig.metrics
-```
-
-* **endpoint** (required): The metrics collector endpoint.
-
-#### Flush Interval
-```python
-openTelemetryConfig.flush_interval_ms
-```
-
-* (optional): Time in milliseconds between flushes to the collector. Default: `5000`.
-
-#### File Exporter Details
-
-If using `file://` as the endpoint:
-
-* The path must begin with `file://`.
-* If a directory is provided (or no file extension), data is written to `signals.json` in that directory.
-* If a filename is included, it will be used as-is.
-* The parent directory must already exist.
-* Data is **appended**, not overwritten.
-
-#### Validation Rules
-
-* `flush_interval_ms` must be a positive integer.
-* `sample_percentage` must be between 0 and 100.
-* File exporter paths must start with `file://` and have an existing parent directory.
-* Invalid configuration will throw an error synchronously when calling `OpenTelemetry.init()`.
-
-⚠️ **Important**: `OpenTelemetry.init()` can only be called **once per process**. Subsequent calls will be ignored. To change configuration, restart the process.
-
-
-#### Full Example (Python)
-```python
-   from glide import OpenTelemetry, OpenTelemetryConfig, OpenTelemetryTracesConfig, OpenTelemetryMetricsConfig
-
-        OpenTelemetry.init(OpenTelemetryConfig(
-            traces=OpenTelemetryTracesConfig(
-                endpoint="http://localhost:4318/v1/traces",
-                sample_percentage=10  # Optional, defaults to 1. Can also be changed at runtime via set_sample_percentage().
-            ),
-            metrics=OpenTelemetryMetricsConfig(
-                endpoint="http://localhost:4318/v1/metrics"
-            ),
-            flush_interval_ms=1000  # Optional, defaults to 5000
-        ))
-```
 
 ## Advanced Configuration Settings
 
@@ -627,7 +508,7 @@ See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/Genera
 #### Example - Connecting with Username and Password to a Cluster
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClusterClient,
     GlideClusterClientConfiguration,
     ServerCredentials,
@@ -638,14 +519,14 @@ addresses = [NodeAddress(host="address.example.com", port=6379)]
 credentials = ServerCredentials("passwordA", "user1")
 client_config = GlideClusterClientConfiguration(addresses, credentials=credentials)
 
-client = await GlideClusterClient.create(client_config)
+client = GlideClusterClient.create(client_config)
 ```
 
 
 #### Example - Connecting with Username and Password to a Standalone server
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClient,
     GlideClientConfiguration,
     ServerCredentials,
@@ -660,7 +541,7 @@ addresses = [
 credentials = ServerCredentials("passwordA", "user1")
 client_config = GlideClientConfiguration(addresses, credentials=credentials)
 
-client = await GlideClient.create(client_config)
+client = GlideClient.create(client_config)
 ```
 #### Example - Using IAM Authentication with GLIDE for ElastiCache and MemoryDB
 See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#using-iam-authentication-with-glide-for-elasticache-and-memorydb) section for a detailed explanation about using IAM authentication with GLIDE.
@@ -723,7 +604,7 @@ class ElastiCacheIAMProvider(valkey.CredentialProvider):
 ```python
 from typing import Tuple, Union
 import asyncio
-from glide import (
+from glide_sync import (
     GlideClusterClient,
     GlideClusterClientConfiguration,
     ServerCredentials,
@@ -743,14 +624,14 @@ async def main():
     
     addresses = [NodeAddress("example-cluster-endpoint.use1.cache.amazonaws.com", 6379)]
     config = GlideClusterClientConfiguration(addresses=addresses, use_tls=True, credentials=valkey_credentials)
-    client = await GlideClusterClient.create(config)
+    client = GlideClusterClient.create(config)
     
     # Update password dynamically
     _, new_iam_token = auth.get_credentials()
-        await client.update_connection_password(new_iam_token)
+    client.update_connection_password(new_iam_token)
         
     # To perform immediate re-authentication, set the second parameter to true
-    await client.update_connection_password(new_iam_token, True)
+    client.update_connection_password(new_iam_token, True)
 ```
 
 
@@ -764,7 +645,7 @@ It's important to note that TLS support in Valkey GLIDE relies on [rusttls](http
 #### Example - Connecting with TLS Mode Enabled to a Cluster
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClusterClient,
     GlideClusterClientConfiguration,
     NodeAddress
@@ -773,12 +654,12 @@ from glide import (
 addresses = [NodeAddress(host="address.example.com", port=6379)]
 client_config = GlideClusterClientConfiguration(addresses, use_tls=True)
 
-client = await GlideClusterClient.create(client_config)
+client = GlideClusterClient.create(client_config)
 ```
 #### Example - Connecting with TLS Mode Enabled to a Standalone server
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClient,
     GlideClientConfiguration,
     NodeAddress
@@ -791,7 +672,7 @@ addresses = [
   ]
 client_config = GlideClientConfiguration(addresses, use_tls=True)
 
-client = await GlideClient.create(client_config)
+client = GlideClient.create(client_config)
 ```
 
 ### Read Strategy
@@ -810,7 +691,7 @@ Valkey GLIDE provides support for next read strategies, allowing you to choose t
 #### Example - Use PREFER_REPLICA Read Strategy
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClusterClient,
     GlideClusterClientConfiguration,
     NodeAddress,
@@ -820,17 +701,17 @@ from glide import (
 addresses = [NodeAddress(host="address.example.com", port=6379)]
 client_config = GlideClusterClientConfiguration(addresses, read_from=ReadFrom.PREFER_REPLICA)
 
-client = await GlideClusterClient.create(client_config)
-await client.set("key1", "val1")
+client = GlideClusterClient.create(client_config)
+client.set("key1", "val1")
 # get will read from one of the replicas
-await client.get("key1")
+client.get("key1")
 ```
 
 #### Example - Use AZ_AFFINITY Read Strategy
 If ReadFrom strategy is AZ_AFFINITY, 'client_az' setting is required to ensures that readonly commands are directed to replicas within the specified AZ if exits.
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClusterClient,
     GlideClusterClientConfiguration,
     NodeAddress,
@@ -840,17 +721,17 @@ from glide import (
 addresses = [NodeAddress(host="address.example.com", port=6379)]
 client_config = GlideClusterClientConfiguration(addresses, read_from=ReadFrom.AZ_AFFINITY, client_az="us-east-1a")
 
-client = await GlideClusterClient.create(client_config)
-await client.set("key1", "val1")
+client = GlideClusterClient.create(client_config)
+client.set("key1", "val1")
 # get will read from one of the replicas in the same client's availability zone if exits.
-await client.get("key1")
+client.get("key1")
 ```
 
 #### Example - Use AZ_AFFINITY_REPLICAS_AND_PRIMARY Read Strategy
 If ReadFrom strategy is AZ_AFFINITY_REPLICAS_AND_PRIMARY, 'client_az' setting is required to ensures that readonly commands are directed to replicas or primary within the specified AZ if exits.
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClusterClient,
     GlideClusterClientConfiguration,
     NodeAddress,
@@ -860,10 +741,10 @@ from glide import (
 addresses = [NodeAddress(host="address.example.com", port=6379)]
 client_config = GlideClusterClientConfiguration(addresses, read_from=ReadFrom.AZ_AFFINITY_REPLICAS_AND_PRIMARY, client_az="us-east-1a")
 
-client = await GlideClusterClient.create(client_config)
-await client.set("key1", "val1")
+client = GlideClusterClient.create(client_config)
+client.set("key1", "val1")
 # get will read from one of the replicas or the primary in the same client's availability zone if exits.
-await client.get("key1")
+client.get("key1")
 ```
 
 ### Timeouts and Reconnect Strategy
@@ -880,7 +761,7 @@ Valkey GLIDE allows you to configure timeout settings and reconnect strategies. 
 #### Example - Setting Increased Request Timeout for Long-Running Commands
 
 ```python
-from glide import (
+from glide_sync import (
     GlideClient,
     GlideClusterClientConfiguration,
     GlideClusterClient
@@ -889,32 +770,5 @@ from glide import (
 addresses = [NodeAddress(host="address.example.com", port=6379)]
 client_config = GlideClusterClientConfiguration(addresses, request_timeout=500)
 
-client = await GlideClusterClient.create(client_config)
-```
-
-### Tracking resources
-
-GLIDE 1.2 introduces a new NONE Valkey API: `getStatistics` which returns a `Dict` with (currently) 2 properties (available for both `GlideClient` & `GlideClusterClient`):
-
-- `total_connections` contains the number of active connections across **all** clients
-- `total_clients` contains the number of active clients (regardless of its type)
-
-```python
-from glide import (
-    NodeAddress,
-    GlideClusterClientConfiguration,
-    GlideClusterClient
-)
-
-addresses = [NodeAddress(host="address.example.com", port=6379)]
-client_config = GlideClusterClientConfiguration(addresses, request_timeout=500)
-
-client = await GlideClusterClient.create(client_config)
-
-# Retrieve statistics
-stats = await client.get_statistics()
-
-# Example: Accessing and printing statistics
-print(f"Total Connections: {stats['total_connections']}")
-print(f"Total Clients: {stats['total_clients']}")
+client = GlideClusterClient.create(client_config)
 ```

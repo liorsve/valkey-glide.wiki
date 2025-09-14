@@ -1,3 +1,13 @@
+Starting with version 2.1, Glide introduces a new synchronous Python client, alongside the existing default asynchronous client.
+Currently, unlike the async client, the sync client does not yet support the following features:
+
+* Pub/Sub
+* Cluster scan
+* Configuring an In-flight request limits
+* OpenTelemetry integration
+
+Support for these features is on our roadmap and they are planned to be added in the next releases.
+
 ## Client Initialization
 
 Valkey GLIDE provides support for both [Cluster](https://github.com/valkey-io/valkey-glide/wiki/Python-sync-wrapper#cluster) and [Standalone](https://github.com/valkey-io/valkey-glide/wiki/Python-sync-wrapper#standalone) configurations. Please refer to the relevant section based on your specific setup.

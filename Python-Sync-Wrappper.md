@@ -1,5 +1,5 @@
 Starting with version 2.1, Glide introduces a new synchronous Python client, alongside the existing default asynchronous client.
-Currently, unlike the async client, the sync client does not yet support the following features:
+Currently the sync client does not yet support the following features:
 
 * Pub/Sub
 * Cluster scan

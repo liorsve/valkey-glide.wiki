@@ -244,28 +244,28 @@
 
 | cmd type       | Python      | Node        | Java        | .NET        | Go          | PHP         |
 | -------------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| JSON.ARRAPPEND | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.ARRINDEX  | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.ARRINSERT | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.ARRLEN    | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.ARRPOP    | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.ARRTRIM   | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.CLEAR     | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.DEBUG     | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.DEL       | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.FORGET    | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.GET       | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.MGET      | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.NUMINCRBY | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.NUMMULTBY | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.OBJLEN    | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.OBJKEYS   | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.RESP      | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.SET       | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.STRAPPEND | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.STRLEN    | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.TOGGLE    | Done        | Done        | Done        | Not started | Not started | Not started |
-| JSON.TYPE      | Done        | Done        | Done        | Not started | Not started | Not started |
+| JSON.ARRAPPEND | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.ARRINDEX  | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.ARRINSERT | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.ARRLEN    | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.ARRPOP    | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.ARRTRIM   | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.CLEAR     | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.DEBUG     | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.DEL       | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.FORGET    | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.GET       | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.MGET      | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.NUMINCRBY | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.NUMMULTBY | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.OBJLEN    | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.OBJKEYS   | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.RESP      | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.SET       | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.STRAPPEND | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.STRLEN    | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.TOGGLE    | Done        | Done        | Done        | Not started | Not started | Done        |
+| JSON.TYPE      | Done        | Done        | Done        | Not started | Not started | Done        |
 
 ### Vector Search Module
 

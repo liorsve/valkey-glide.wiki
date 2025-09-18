@@ -1,4 +1,4 @@
-| cmd type                 | Python           | Node             | Java             | .NET             | Go               | PHP              |
+| cmd type                 | Python           | Node             | Java             | .NET             | Go               | Python sync              |
 | ------------------------ | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- |
 | ping                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | info                     | Done             | Done             | Done             | Not started      | Done             | Not started      |

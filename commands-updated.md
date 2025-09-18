@@ -1,4 +1,4 @@
-| cmd type                 | Python           | Node             | Java             | .NET             | Go               | Python sync              |
+| cmd type                 | Python           | Node             | Java             | .NET             | Go               | Python Sync              |
 | ------------------------ | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- |
 | ping                     | Done             | Done             | Done             | Done             | Done             | Done      |
 | info                     | Done             | Done             | Done             | Done             | Done             | Done      |
@@ -242,7 +242,7 @@
 
 ### JSON Module
 
-| cmd type       | Python      | Node        | Java        | .NET        | Go          | PHP         |
+| cmd type       | Python      | Node        | Java        | .NET        | Go          | Python Sync |
 | -------------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | JSON.ARRAPPEND | Done        | Done        | Done        | Not started | Not started | Done        |
 | JSON.ARRINDEX  | Done        | Done        | Done        | Not started | Not started | Done        |
@@ -269,7 +269,7 @@
 
 ### Vector Search Module
 
-| cmd type       | Python      | Node        | Java        | .NET        | Go          | PHP         |
+| cmd type       | Python      | Node        | Java        | .NET        | Go          | Python Sync |
 | -------------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | FT.CREATE      | Done        | Done        | Done        | Not started | Not started | Done        |
 | FT.SEARCH      | Done        | Done        | Done        | Not started | Not started | Done        |

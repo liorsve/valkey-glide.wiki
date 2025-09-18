@@ -271,16 +271,16 @@
 
 | cmd type       | Python      | Node        | Java        | .NET        | Go          | PHP         |
 | -------------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| FT.CREATE      | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT.SEARCH      | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT.AGGREGATE   | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT.DROPINDEX   | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT.INFO        | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT._LIST       | Done        | Done        | Done        | Won't Do    | Won't Do    | Won't Do    |
-| FT.ALIASADD    | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT.ALIASDEL    | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT.ALIASUPDATE | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT._ALIASLIST  | Done        | Done        | Done        | Won't Do    | Won't Do    | Won't Do    |
-| FT.PROFILE     | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT.EXPLAIN     | Done        | Done        | Done        | Not started | Not started | Not started |
-| FT.EXPLAINCLI  | Done        | Done        | Done        | Not started | Not started | Not started |
+| FT.CREATE      | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT.SEARCH      | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT.AGGREGATE   | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT.DROPINDEX   | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT.INFO        | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT._LIST       | Done        | Done        | Done        | Won't Do    | Won't Do    | Done        |
+| FT.ALIASADD    | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT.ALIASDEL    | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT.ALIASUPDATE | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT._ALIASLIST  | Done        | Done        | Done        | Won't Do    | Won't Do    | Done        |
+| FT.PROFILE     | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT.EXPLAIN     | Done        | Done        | Done        | Not started | Not started | Done        |
+| FT.EXPLAINCLI  | Done        | Done        | Done        | Not started | Not started | Done        |
